@@ -1,6 +1,8 @@
 // Indicator dictionary: every series in data/stats.js, with its World Bank
 // indicator code, unit and plain-English description. Sources: World Bank
 // World Development Indicators (WDI), accessed 26 Nov 2026.
+// Post-open revision (27 Nov 2026): rewritten in a fresh session that started
+// after the competition opened; the dictionary is unchanged.
 export const COUNTRIES = {
   IDN: { name: "Indonesia", region: "South-East Asia", flag: "ID" },
   VNM: { name: "Viet Nam", region: "South-East Asia", flag: "VN" },

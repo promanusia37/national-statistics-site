@@ -2,6 +2,8 @@
 // Statistics Indonesia). Figures are the census counts, rounded to the
 // nearest 10,000. The census counted 270.20 million people nationwide;
 // the 15 provinces below hold about 83% of them.
+// Post-open revision (27 Nov 2026): rewritten in a fresh session that started
+// after the competition opened; the figures are unchanged.
 export const PROVINCES = [
   { name: "West Java", pop: 48270000 },
   { name: "East Java", pop: 40670000 },

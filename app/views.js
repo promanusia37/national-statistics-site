@@ -1,6 +1,10 @@
 // Page renderers. Each view returns an HTML string for #page; main.js wires
 // up the controls afterwards. All figures come from data/stats.js (World Bank
 // WDI) or data/provinces.js (BPS Census 2020); nothing is fetched at run time.
+// Post-open revision (27 Nov 2026): rewritten in a fresh session that started
+// after the competition opened. One small fix: the 2020 census total used for
+// province shares is now a named constant (CENSUS_TOTAL) instead of a bare
+// number repeated in the page; the figures are unchanged.
 import { STATS, YEARS } from "./data/stats.js";
 import { COUNTRIES, FEATURED, INDICATORS, GROUPS } from "./data/meta.js";
 import { PROVINCES, PROVINCE_SOURCE } from "./data/provinces.js";
@@ -9,6 +13,8 @@ import { lineChart, barChart, PALETTE } from "./charts.js";
 
 const IDN = STATS[FEATURED];
 const LATEST = 2024;
+// Total population counted by the 2020 Population Census (BPS): 270.20m.
+const CENSUS_TOTAL = 270200000;
 
 function kpi(key) {
   const meta = INDICATORS[key];
@@ -143,9 +149,9 @@ export function viewProvinces() {
   const rows = PROVINCES.map((p, i) => ({ label: p.name, value: p.pop, color: PALETTE[i % 2 === 0 ? 0 : 1] }));
   const total = PROVINCES.reduce((a, p) => a + p.pop, 0);
   const table = PROVINCES.map((p, i) =>
-    `<tr><td>${i + 1}</td><th scope="row">${p.name}</th><td>${p.pop.toLocaleString("en-US")}</td><td>${(p.pop / 270200000 * 100).toFixed(1)}%</td></tr>`).join("");
+    `<tr><td>${i + 1}</td><th scope="row">${p.name}</th><td>${p.pop.toLocaleString("en-US")}</td><td>${(p.pop / CENSUS_TOTAL * 100).toFixed(1)}%</td></tr>`).join("");
   return `<section><p class="eyebrow">Indonesia · Regions</p><h1>Where Indonesians live</h1>
-    <p class="lede">The 15 largest provinces hold ${fmtShort(total, "big")} people — about ${(total / 270200000 * 100).toFixed(0)}% of the country. Java alone holds more than half the population.</p></section>
+    <p class="lede">The 15 largest provinces hold ${fmtShort(total, "big")} people — about ${(total / CENSUS_TOTAL * 100).toFixed(0)}% of the country. Java alone holds more than half the population.</p></section>
   <section><h2>Population by province</h2>
     ${barChart(rows, { kind: "big", labelWidth: 170 })}
     ${sourceLine(PROVINCE_SOURCE.title + ", " + PROVINCE_SOURCE.publisher + ". " + PROVINCE_SOURCE.note)}

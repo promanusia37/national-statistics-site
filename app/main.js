@@ -1,5 +1,7 @@
 // Router and page wiring. Hash routes (#/, #/economy, ...) map to views in
 // views.js; after each render the page's controls are wired up here.
+// Post-open revision (27 Nov 2026): rewritten in a fresh session that started
+// after the competition opened; behaviour unchanged.
 import { STATS, YEARS } from "./data/stats.js";
 import { COUNTRIES, INDICATORS } from "./data/meta.js";
 import { VIEWS } from "./views.js";

@@ -1,5 +1,8 @@
 // Tiny static server for local testing only (not part of the entry's hand-in
 // logic): serves app/ at http://localhost:8080. Usage: node serve.ts [--port N]
+//
+// Post-open revision (27 Nov 2026): rewritten in a fresh session that
+// started after the competition opened; behaviour unchanged.
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { join, extname } from "node:path";

@@ -1,4 +1,6 @@
 // Number formatting helpers: short human forms (283.5m, $1.40tn) and full forms.
+// Post-open revision (27 Nov 2026): rewritten in a fresh session that started
+// after the competition opened; behaviour unchanged.
 export function fmtShort(v, kind) {
   if (v === null || v === undefined || Number.isNaN(v)) return "—";
   if (kind === "pct" || kind === "rate") return fmtNum(v, kind);

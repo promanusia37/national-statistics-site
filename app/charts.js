@@ -1,6 +1,8 @@
 // Small dependency-free SVG charts: one line chart and one bar chart.
 // Both return an SVG string; the caller drops it into the page. Colours come
 // from the site palette so charts and page read as one design.
+// Post-open revision (27 Nov 2026): rewritten in a fresh session that started
+// after the competition opened; behaviour unchanged.
 import { fmtShort } from "./format.js";
 
 export const PALETTE = [

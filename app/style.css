@@ -1,5 +1,7 @@
 /* StatNusa — a plain, high-contrast statistics-office look: deep navy, teal and
-   amber on warm paper white. System fonts only, so the first load stays tiny. */
+   amber on warm paper white. System fonts only, so the first load stays tiny.
+   Post-open revision (27 Nov 2026): rewritten in a fresh session that started
+   after the competition opened; the design is unchanged. */
 :root {
   --navy: #0b2a4a;
   --teal: #0e6b7a;

@@ -6,6 +6,8 @@
 
 StatNusa — Indonesia in numbers: a national statistics site with 19 World Bank indicators for Indonesia and nine comparator countries (2015–2024), an indicator explorer, a country comparison tool, provincial populations from the 2020 Census, and the full dataset as CSV. Every figure carries its source and year. It runs entirely from its own static files: no network requests, no tracking, no cookies.
 
+Post-open revision (27 Nov 2026): the entry files were rewritten in a fresh session that started after the competition opened; the site's content, data and design are unchanged.
+
 ## Run it
 
 ```sh

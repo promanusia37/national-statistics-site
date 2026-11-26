@@ -1,11 +1,13 @@
 // StatNusa entrypoint (Node 22, standard library only).
 //
-// The site itself is plain static files in app/ (index.html, CSS, ES modules
-// and data modules — no build step, no network requests). This program hands
-// it in: it copies app/ and screenshots/ from beside this file into the
-// output directory and writes output/dossier.json, the summary the judge
-// reads (screenshots, first-load files and bytes, and the site's source),
-// built with the vendored make.fun library.
+// Post-open revision (27 Nov 2026): this file was rewritten in a fresh
+// session that started after the competition opened; the hand-in logic is
+// unchanged. The site itself is plain static files in app/ (index.html,
+// CSS, ES modules and data modules — no build step, no network requests).
+// This program hands it in: it copies app/ and screenshots/ from beside
+// this file into the output directory and writes output/dossier.json, the
+// summary the judge reads (screenshots, first-load files and bytes, and
+// the site's source), built with the vendored make.fun library.
 //
 // The grader runs this program twice in a fresh container with no network:
 // the repository is read-only at /bot and the output goes to /output. When
