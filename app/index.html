@@ -1,32 +1,33 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>StatNusa — Indonesia in Numbers | National Statistics</title>
-<meta name="description" content="Indonesia's national statistics in one place: population, GDP, inflation, jobs, health and education, 2015–2024, with sources on every figure.">
+<title>StatNusa — Indonesia in Numbers</title>
+<meta name="description" content="StatNusa: population, economy, prices, work, health and education for Indonesia, 2015–2024, from World Bank World Development Indicators and the BPS 2020 Census. No network requests, no tracking, no cookies.">
 <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand" href="#/"><span class="brand-mark" aria-hidden="true">▦</span> StatNusa</a>
-    <nav aria-label="Main navigation">
-      <a href="#/">Home</a>
-      <a href="#/economy">Economy</a>
-      <a href="#/people">People</a>
-      <a href="#/indicators">Indicators</a>
-      <a href="#/compare">Compare</a>
-      <a href="#/provinces">Provinces</a>
-      <a href="#/data">Data</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#/home"><span class="mark" aria-hidden="true">&#x25a6;</span> StatNusa</a>
+    <nav aria-label="Sections">
+      <a href="#/home" data-route="home">Home</a>
+      <a href="#/economy" data-route="economy">Economy</a>
+      <a href="#/people" data-route="people">People</a>
+      <a href="#/indicators" data-route="indicators">Indicators</a>
+      <a href="#/compare" data-route="compare">Compare</a>
+      <a href="#/provinces" data-route="provinces">Provinces</a>
+      <a href="#/data" data-route="data">Data</a>
     </nav>
   </div>
 </header>
-<main id="page" class="wrap"></main>
+<main id="view" class="wrap"></main>
 <footer class="site-footer">
   <div class="wrap">
-    <p><strong>StatNusa</strong> — an independent national statistics site for Indonesia.</p>
-    <p>Country figures: World Bank World Development Indicators, accessed 26 Nov 2026. Provincial figures: BPS — Statistics Indonesia, Population Census 2020. This site runs entirely from its own files: no network requests, no tracking, no cookies. <a href="#/about">About &amp; methods</a> · <a href="#/data">Data &amp; sources</a></p>
+    <p><strong>StatNusa</strong> — Indonesia in numbers.</p>
+    <p>Sources: World Bank World Development Indicators, accessed 26 Nov 2026 · BPS — Statistics Indonesia, Population Census 2020. Figures are rounded as published; “—” means the figure was not published for that year.</p>
+    <p>This site runs entirely from its own files: no network requests, no tracking, no cookies.</p>
   </div>
 </footer>
 <script type="module" src="./main.js"></script>

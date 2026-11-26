@@ -1,26 +1,66 @@
-// Tiny static server for local testing only (not part of the entry's hand-in
-// logic): serves app/ at http://localhost:8080. Usage: node serve.ts [--port N]
-//
-// Post-open revision (27 Nov 2026): rewritten in a fresh session that
-// started after the competition opened; behaviour unchanged.
+// A tiny static server for app/ (Node 22, standard library only), so the site
+// can be run locally with no build step: `node serve.ts` serves app/ on
+// http://localhost:8080 (`--port <n>` picks another port). It sends the MIME
+// types a browser needs, refuses paths outside app/, and does nothing else:
+// a development convenience, not a server for the internet.
+
+import { createReadStream, statSync } from "node:fs";
 import { createServer } from "node:http";
-import { readFile } from "node:fs/promises";
-import { join, extname } from "node:path";
+import { extname, join, normalize, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = join(fileURLToPath(new URL(".", import.meta.url)), "app");
-const port = Number(process.argv.find((a) => a.startsWith("--port="))?.split("=")[1] ?? 8080);
-const types = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg" };
+const root = resolve(fileURLToPath(new URL("./app", import.meta.url)));
+const argv = process.argv.slice(2);
+const flag = argv.indexOf("--port");
+const wanted = flag === -1 ? 8080 : Number(argv[flag + 1]);
+const port =
+  Number.isInteger(wanted) && wanted > 0 && wanted < 65536 ? wanted : 8080;
 
-createServer(async (req, res) => {
-  const path = decodeURIComponent(new URL(req.url, "http://x").pathname);
-  const file = join(root, path === "/" ? "index.html" : path);
-  if (!file.startsWith(root)) { res.writeHead(403); res.end(); return; }
+const TYPES = {
+  ".html": "text/html; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
+  ".mjs": "text/javascript; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".webp": "image/webp",
+  ".ico": "image/x-icon",
+};
+
+createServer((request, response) => {
+  let pathname = "/";
   try {
-    const data = await readFile(file);
-    res.writeHead(200, { "content-type": types[extname(file)] ?? "application/octet-stream" });
-    res.end(data);
+    pathname = decodeURIComponent(
+      new URL(request.url ?? "/", "http://localhost").pathname,
+    );
   } catch {
-    res.writeHead(404); res.end("not found");
+    response.writeHead(400).end("bad request");
+    return;
   }
-}).listen(port, () => console.log(`StatNusa at http://localhost:${port}`));
+  if (pathname.endsWith("/")) pathname += "index.html";
+  const file = resolve(join(root, normalize(pathname)));
+  if (file !== root && !file.startsWith(root + sep)) {
+    response.writeHead(403).end("forbidden");
+    return;
+  }
+  let size;
+  try {
+    const info = statSync(file);
+    if (!info.isFile()) throw new Error("not a file");
+    size = info.size;
+  } catch {
+    response.writeHead(404).end("not found");
+    return;
+  }
+  response.writeHead(200, {
+    "content-type": TYPES[extname(file).toLowerCase()] ?? "application/octet-stream",
+    "content-length": size,
+    "cache-control": "no-store",
+  });
+  createReadStream(file).pipe(response);
+}).listen(port, "127.0.0.1", () => {
+  console.log(`StatNusa app/ is on http://localhost:${port}`);
+});
